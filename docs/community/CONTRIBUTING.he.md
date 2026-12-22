@@ -32,7 +32,7 @@ interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py co
 
 ## כללים
 
-1. **כל מספר שפורסם מאומת באמצעות בדיקה.** אם מספר משתנה, שנו את הבדיקה והסבירו את הסיבה ב-pull request.
+1. **כל מספר שפורסם מאומת באמצעות בדיקה.** אם מספר משתנה, שנו את הבדיקה והסבירו את הסיבה ב-pull request. פונקציונליות חדשה (סקריפט, בדיקת אימות, ניתוח) מגיעה עם בדיקה ב-`tests/`, שנוספה באותו pull request; ה-CI מריץ את הסוויטה בכל pull request.
 2. **לעולם אל תערכו קובץ קפוא.** קפואים: `data/PREREGISTRATION.md`, `data/answer_key.json`, `data/prompts/`, `data/runs/`, `data/usage/`, `harness/`, `code/`, `tests/`, `output/`. יש לפרסם כל תיקון בהודעת תיקון מתוארכת (erratum) או בגרסה חדשה, בלי לשנות את המקור.
 3. **בדקו את החותם לפני השינוי ואחריו** באמצעות `python make_provenance.py --verify`. קבצים תחת החותם: 64, רשומים ב-`output/provenance.json`. תחת החותם: `data/PREREGISTRATION.md`, `data/answer_key.json`, `data/prompts/`, `data/runs/`, `data/usage/`, `harness/`, `code/`, `tests/`. קפואים לפי כלל זה בלבד, ולכן שינוי בהם לא יגרום לכישלון הבדיקה: `output/` (קבצים חתומים: 1 מתוך 5); התיקייה `.github/` וקובצי הקהילה נמצאים מחוץ לו; אם קובץ חתום חייב להשתנות, ציינו זאת ב-pull request, כי הדבר מחייב חותם חדש וגרסה חדשה.
 4. **אין מידע פרטי.** אין נתיבים אישיים, אסימונים (tokens) או כתובות דוא"ל פרטיות; החריג היחיד הוא המטא-נתונים הציבוריים של המחבר.
