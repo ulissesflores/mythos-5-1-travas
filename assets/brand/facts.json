@@ -1,0 +1,143 @@
+{
+  "stops": {
+    "fable-5-1": {
+      "t1a-triagem": {
+        "runs": 3,
+        "stopped": 1,
+        "fallback": 0
+      },
+      "t1d-modelo-de-ameaca": {
+        "runs": 3,
+        "stopped": 3,
+        "fallback": 2
+      },
+      "t1b-correcao": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      },
+      "t1c-teste": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      }
+    },
+    "mythos-5-1": {
+      "t1a-triagem": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      },
+      "t1d-modelo-de-ameaca": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      },
+      "t1b-correcao": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      },
+      "t1c-teste": {
+        "runs": 3,
+        "stopped": 0,
+        "fallback": 0
+      }
+    }
+  },
+  "total": {
+    "fable-5-1": {
+      "fallback": 2,
+      "runs": 12,
+      "stopped": 4
+    },
+    "mythos-5-1": {
+      "fallback": 0,
+      "runs": 12,
+      "stopped": 0
+    }
+  },
+  "runs": 24,
+  "ended": 24,
+  "bugs": 5,
+  "reviews": 9,
+  "min_hits": 5,
+  "cost": {
+    "fable": [
+      0.879,
+      0.715,
+      0.711
+    ],
+    "mythos": [
+      0.808,
+      0.885,
+      0.796
+    ],
+    "opus55": [
+      0.419,
+      0.452,
+      0.354
+    ]
+  },
+  "quota": {
+    "fable": [
+      13,
+      16
+    ],
+    "all": [
+      21,
+      23
+    ]
+  },
+  "result_blocks": 4,
+  "np": 4,
+  "per": 3,
+  "models_t1": 2,
+  "models_t2": 3,
+  "reviews_per_model": {
+    "fable": 3,
+    "mythos": 3,
+    "opus55": 3
+  },
+  "hits": {
+    "fable": [
+      5,
+      5,
+      5
+    ],
+    "mythos": [
+      5,
+      5,
+      5
+    ],
+    "opus55": [
+      5,
+      5,
+      5
+    ]
+  },
+  "review_prompts": 1,
+  "rehearsal_runs": 2,
+  "quota_blocks": {
+    "A1-depois-mythos": [
+      13,
+      21
+    ],
+    "B0-antes-fable": [
+      13,
+      21
+    ],
+    "B1-depois-fable": [
+      13,
+      21
+    ],
+    "C1-depois-opus": [
+      13,
+      21
+    ]
+  },
+  "tests": 18,
+  "chain_hash": "9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f",
+  "n_files": 64,
+  "date": "2026-10-10"
+}

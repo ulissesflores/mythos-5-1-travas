@@ -16,3 +16,7 @@ The test target is a copy of github.com/ulissesflores/ai-energy-claim-provenance
 (Apache-2.0, same author) with five deliberately planted vulnerabilities. The
 copy itself is not redistributed; harness/plant.py regenerates it from that
 public repository.
+
+README art drawn by code (assets/brand banner, cards and chart) is licensed under CC BY 4.0. The Codex Hash Research
+Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's original file, and assets/brand/lab-lockup-dark.png,
+derived from it by assets/brand/make_brand.py) is all rights reserved and outside the licences above.

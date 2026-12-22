@@ -25,8 +25,9 @@ Ogni modifica deve superare tutti i seguenti controlli (gli stessi eseguiti dall
 python make_provenance.py --verify && \
 python run_all.py && \
 git diff --exit-code -- output/ && \
+python -m unittest discover -s tests_readme && \
 ruff format --check . && ruff check . && \
-interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py conftest.py scripts
+interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py conftest.py scripts tests_readme assets/brand
 ```
 
 ## Regole

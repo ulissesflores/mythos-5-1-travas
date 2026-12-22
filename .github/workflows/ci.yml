@@ -32,6 +32,8 @@ jobs:
         run: python run_all.py
       - name: The seal must survive the replication
         run: git diff --exit-code -- output/
+      - name: README numbers and art are locked
+        run: python -m unittest discover -s tests_readme
 
   lint:
     name: lint
@@ -50,4 +52,4 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Docstring coverage must be total
-        run: interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py conftest.py scripts
+        run: interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py conftest.py scripts tests_readme assets/brand
