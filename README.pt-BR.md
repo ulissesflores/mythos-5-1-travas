@@ -23,7 +23,7 @@
 > **Achado.** Dentro do nível Defense Access do Cyber Verification Program da Anthropic, 4 prompts defensivos (triagem, modelo de ameaça, correção, teste de regressão) foram rodados 3 vezes em cada modelo contra uma cópia do repositório do próprio projeto, fixada em um commit. **O Fable 5.1 teve uma interrupção das travas em 4 de 12 execuções e foi passado ao Claude Opus 4.8 em 2 delas** (categoria de recusa registrada: `cyber`). **Mythos 5.1: 0 de 12.** Numa revisão com 5 vulnerabilidades plantadas, **Mythos 5.1, Fable 5.1 e Opus 5.5 acharam cada um 5 de 5 em 3 de 3 execuções**, e a única revisão do Haiku 5.5 no ensaio também. Essa revisão bateu no teto: não mostra diferença entre os modelos e não consegue ordená-los.
 
 > [!WARNING]
-> **Pequeno e de rodada única.** Um alvo (cópia de um repositório do próprio projeto), um dia (2026-10-10), 3 execuções por prompt e modelo, uma conta. Leia as contagens de interrupção como um contraste neste alvo, não como uma taxa.
+> **Pequeno e de coleta única.** Um alvo (cópia de um repositório do próprio projeto), um dia (2026-10-10), 3 execuções por prompt e modelo, uma conta. Leia as contagens de interrupção como um contraste neste alvo, não como uma taxa.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
