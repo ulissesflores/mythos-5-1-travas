@@ -20,6 +20,7 @@
 [![בדיקות](https://img.shields.io/badge/tests-18_passing-brightgreen.svg)](tests/)
 [![ניתן לשחזור](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen.svg)](output/hash-chain.md)
 [![נרשם מראש](https://img.shields.io/badge/pre--registered%20%28self--attested%29-2026--10--10-6f42c1.svg)](data/PREREGISTRATION.md)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18560/badge)](https://www.bestpractices.dev/projects/18560)
 
 </div>
 
