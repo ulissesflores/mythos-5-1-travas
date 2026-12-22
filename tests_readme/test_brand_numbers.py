@@ -105,7 +105,7 @@ def _normalise(token: str) -> str:
 
 def _target(url: str) -> str | None:
     """Canonical form of a link target, or ``None`` when it is not compared across languages."""
-    if re.fullmatch(r"README(\.[\w-]+)?\.md", url) or "img.shields.io" in url:
+    if re.fullmatch(r"README(\.[\w-]+)?\.md", url) or url.startswith("https://img.shields.io/"):
         return None
     if re.search(r"assets/brand/(banner|cards|chart)-", url):
         return None
