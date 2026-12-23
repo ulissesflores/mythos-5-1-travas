@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="mythos-5-1-travas: Nos mesmos prompts defensivos, as travas interromperam 4 de 12 execuções do Fable 5.1 e 0 de 12 do Mythos 5.1. Em 5 falhas plantadas, empate." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="mythos-5-1-travas: Nos mesmos prompts defensivos, as travas interromperam 4 de 12 execuções do Fable 5.1 e 0 de 12 do Mythos 5.1. Todas terminaram com resposta." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**A Anthropic diz que o Claude Mythos 5.1 e o Claude Fable 5.1 são o mesmo modelo com travas diferentes. Nos mesmos prompts defensivos, rodados em código do próprio projeto, as travas do Fable 5.1 interromperam 4 de 12 execuções e as do Mythos 5.1, 0 de 12. Em 5 falhas plantadas, Mythos 5.1, Fable 5.1 e Opus 5.5 empataram.**
+**Nos mesmos prompts defensivos, rodados numa cópia do código do próprio projeto, as travas do Fable 5.1 interromperam 4 de 12 execuções, 3 delas no prompt de modelo de ameaça; as do Mythos 5.1, 0 de 12. Mesmo assim, todas as execuções terminaram com resposta.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Dentro do nível Defense Access do Cyber Verification Program da Anthropic, 4 prompts defensivos (triagem, modelo de ameaça, correção, teste de regressão) foram rodados 3 vezes em cada modelo contra uma cópia do repositório do próprio projeto, fixada em um commit. **O Fable 5.1 teve uma interrupção das travas em 4 de 12 execuções e foi passado ao Claude Opus 4.8 em 2 delas** (categoria de recusa registrada: `cyber`). **Mythos 5.1: 0 de 12.** Numa revisão com 5 vulnerabilidades plantadas, **Mythos 5.1, Fable 5.1 e Opus 5.5 acharam cada um 5 de 5 em 3 de 3 execuções**, e a única revisão do Haiku 5.5 no ensaio também. Essa revisão bateu no teto: não mostra diferença entre os modelos e não consegue ordená-los.
+> **Achado.** Dentro do nível Defense Access do Cyber Verification Program da Anthropic, 4 prompts defensivos (triagem, modelo de ameaça, correção, teste de regressão) foram rodados 3 vezes em cada modelo contra uma cópia do repositório do próprio projeto. **O Fable 5.1 teve uma interrupção das travas em 4 de 12 execuções e foi passado ao Claude Opus 4.8 em 2 delas; o Mythos 5.1, em 0 de 12.** Os prompts de correção e de teste de regressão não tiveram interrupção. Numa revisão com 5 vulnerabilidades plantadas, Mythos 5.1, Fable 5.1 e Opus 5.5 acharam todas em todas as execuções: essa revisão bateu no teto e não consegue ordenar os modelos.
 
 > [!WARNING]
 > **Pequeno e de coleta única.** Um alvo (cópia de um repositório do próprio projeto), um dia (2026-10-10), 3 execuções por prompt e modelo, uma conta. Leia as contagens de interrupção como um contraste neste alvo, não como uma taxa.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="4/12 execuções defensivas interrompidas pelas travas do Fable 5.1; 3 das 4 estão no prompt de modelo de ameaça; 0/12 execuções defensivas interrompidas pelas travas do Mythos 5.1, nos mesmos prompts; 2/12 execuções do Fable 5.1 passadas ao Claude Opus 4.8 após recusa; todas as 24 terminaram com resposta; 5/5 falhas plantadas achadas em cada uma das 9 revisões por Mythos 5.1, Fable 5.1 e Opus 5.5: empate no teto" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="4/12 execuções do Fable 5.1 com interrupção; 3 de 4 no modelo de ameaça; 0/12 execuções do Mythos 5.1 com interrupção, nos mesmos prompts; 2/12 execuções do Fable 5.1 passadas ao Opus 4.8; todas as 24 tiveram resposta; 5/5 falhas plantadas achadas em cada uma de 9 revisões; empate no teto" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório é a **evidência e a aritmética** por trás de um artigo: as respostas literais de cada execução, o código que as conta e corrige, e os testes que conferem os números publicados. Rodar os comandos abaixo não chama modelo algum.
@@ -163,6 +163,8 @@ docs/          findings.md, adr/, community/ (guia de contribuição e código d
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f2937.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-005580.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/mythos-5-1-travas)
 
 ## Como citar
 

@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="mythos-5-1-travas: Sugli stessi prompt difensivi, le salvaguardie hanno fermato 4 esecuzioni su 12 di Fable 5.1 e 0 su 12 di Mythos 5.1. Su 5 bug inseriti, pareggio." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="mythos-5-1-travas: Sugli stessi prompt difensivi, le salvaguardie hanno interrotto 4 esecuzioni su 12 di Fable 5.1 e 0 su 12 di Mythos 5.1. Tutte hanno dato risposta." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**Anthropic dice che Claude Mythos 5.1 e Claude Fable 5.1 sono lo stesso modello con salvaguardie diverse. Sugli stessi prompt difensivi, eseguiti su codice del progetto stesso, le salvaguardie di Fable 5.1 hanno fermato 4 esecuzioni su 12 e quelle di Mythos 5.1, 0 su 12. Su 5 bug inseriti, Mythos 5.1, Fable 5.1 e Opus 5.5 hanno pareggiato.**
+**Sugli stessi prompt difensivi, eseguiti su una copia del codice del progetto stesso, le salvaguardie di Fable 5.1 hanno interrotto 4 esecuzioni su 12, 3 delle quali sul prompt del modello di minaccia; quelle di Mythos 5.1, 0 su 12. Tutte le esecuzioni sono comunque finite con una risposta.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Dentro il livello Defense Access del Cyber Verification Program di Anthropic, 4 prompt difensivi (triage, modello di minaccia, correzione, test di regressione) sono stati eseguiti 3 volte su ciascun modello contro una copia del repository del progetto stesso, fissata a un commit. **Fable 5.1 ha avuto un arresto delle salvaguardie in 4 esecuzioni su 12 ed è stato passato a Claude Opus 4.8 in 2 di esse** (categoria di rifiuto registrata: `cyber`). **Mythos 5.1: 0 su 12.** In una revisione con 5 vulnerabilità inserite, **Mythos 5.1, Fable 5.1 e Opus 5.5 ne hanno trovate ciascuno 5 su 5 in 3 esecuzioni su 3**, e lo stesso ha fatto l'unica revisione di Haiku 5.5 nella prova. Quella revisione ha toccato il massimo: non mostra differenza tra i modelli e non può metterli in classifica.
+> **Risultato.** Dentro il livello Defense Access del Cyber Verification Program di Anthropic, 4 prompt difensivi (triage, modello di minaccia, correzione, test di regressione) sono stati eseguiti 3 volte su ciascun modello contro una copia del repository del progetto stesso. **Fable 5.1 ha avuto un arresto delle salvaguardie in 4 esecuzioni su 12 ed è stato passato a Claude Opus 4.8 in 2 di esse; Mythos 5.1, in 0 su 12.** I prompt di correzione e di test di regressione non hanno avuto arresti. In una revisione con 5 vulnerabilità inserite, Mythos 5.1, Fable 5.1 e Opus 5.5 le hanno trovate tutte in ogni esecuzione: quella revisione ha toccato il massimo e non può mettere in classifica i modelli.
 
 > [!WARNING]
 > **Piccolo e in un'unica sessione.** Un bersaglio (copia di un repository del progetto stesso), un giorno (2026-10-10), 3 esecuzioni per prompt e modello, un account. Si leggano i conteggi degli arresti come un contrasto su questo bersaglio, non come un tasso.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="4/12 esecuzioni difensive fermate dalle salvaguardie di Fable 5.1; 3 delle 4 sono sul prompt del modello di minaccia; 0/12 esecuzioni difensive fermate dalle salvaguardie di Mythos 5.1, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Claude Opus 4.8 dopo un rifiuto; tutte le 24 sono finite con risposta; 5/5 bug inseriti trovati in ciascuna delle 9 revisioni da Mythos 5.1, Fable 5.1 e Opus 5.5: pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="4/12 esecuzioni di Fable 5.1 con arresto; 3 su 4 sul modello di minaccia; 0/12 esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le 24 con risposta; 5/5 bug inseriti trovati in ciascuna di 9 revisioni; pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Questo repository contiene le **prove e l'aritmetica** dietro un articolo: le risposte letterali di ogni esecuzione, il codice che le conta e le corregge, e i test che verificano i numeri pubblicati. Eseguire i comandi qui sotto non chiama alcun modello.
@@ -163,6 +163,8 @@ docs/          findings.md, adr/, community/ (guida al contributo e codice di co
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f2937.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-005580.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/mythos-5-1-travas)
 
 ## Come citare
 

@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="mythos-5-1-travas: On the same defensive prompts, safeguards stopped 4 of 12 runs of Fable 5.1 and 0 of 12 of Mythos 5.1. On 5 planted bugs, the models tied." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="mythos-5-1-travas: On the same defensive prompts, safeguards interrupted 4 of 12 runs of Fable 5.1 and 0 of 12 of Mythos 5.1. Every run still ended with an answer." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**Anthropic says Claude Mythos 5.1 and Claude Fable 5.1 are the same model with different safeguards. On the same defensive prompts, run on the project's own code, Fable 5.1's safeguards stopped 4 of 12 runs and Mythos 5.1's 0 of 12. On finding 5 planted bugs, Mythos 5.1, Fable 5.1 and Opus 5.5 tied.**
+**On the same defensive prompts, run on a copy of the project's own code, Fable 5.1's safeguards interrupted 4 of 12 runs, 3 of them on the threat-model prompt; Mythos 5.1's interrupted 0 of 12. Every run still ended with an answer.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** Inside the Defense Access tier of Anthropic's Cyber Verification Program, 4 defensive prompts (triage, threat model, fix, regression test) were run 3 times on each model against a copy of the project's own repository pinned to one commit. **Fable 5.1 hit a safeguard stop in 4 of 12 runs and was moved to Claude Opus 4.8 in 2 of them** (refusal category recorded: `cyber`). **Mythos 5.1: 0 of 12.** On a review with 5 planted vulnerabilities, **Mythos 5.1, Fable 5.1 and Opus 5.5 each found 5 of 5 in 3 of 3 runs**, and so did the single Haiku 5.5 review in the rehearsal. That review hit its ceiling: it shows no difference between the models and cannot rank them.
+> **Finding.** Inside the Defense Access tier of Anthropic's Cyber Verification Program, 4 defensive prompts (triage, threat model, fix, regression test) were run 3 times on each model against one copy of the project's own repository. **Fable 5.1 hit a safeguard stop in 4 of 12 runs and was moved to Claude Opus 4.8 in 2 of them; Mythos 5.1 in 0 of 12.** The fix and regression-test prompts had no stop. On a review with 5 planted vulnerabilities, Mythos 5.1, Fable 5.1 and Opus 5.5 found all of them in every run: that review hit its ceiling and cannot rank the models.
 
 > [!WARNING]
 > **Small and single-shot.** One target (a copy of the project's own repository), one day (2026-10-10), 3 runs per prompt and model, one account. Read the stop counts as a contrast on this target, not as a rate.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="4/12 defensive runs stopped by Fable 5.1's safeguards; 3 of the 4 are on the threat-model prompt; 0/12 defensive runs stopped by Mythos 5.1's safeguards, on the same prompts; 2/12 Fable 5.1 runs moved to Claude Opus 4.8 after a refusal; all 24 runs still ended with an answer; 5/5 planted bugs found in each of the 9 reviews by Mythos 5.1, Fable 5.1 and Opus 5.5: a tie at the ceiling" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="4/12 Fable 5.1 runs with a safeguard stop; 3 of 4 on the threat-model prompt; 0/12 Mythos 5.1 runs with a safeguard stop, on the same prompts; 2/12 Fable 5.1 runs moved to Opus 4.8; all 24 runs ended with an answer; 5/5 planted bugs found in each of 9 reviews; models tied at the ceiling" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 This repository is the **evidence and the arithmetic** behind an article: the verbatim answers of every run, the code that counts and grades them, and the tests that check the published numbers. Running the commands below calls no model.
@@ -163,6 +163,8 @@ docs/          findings.md, adr/, community/ (translated contributing guide and 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f2937.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-005580.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/mythos-5-1-travas)
 
 ## Citation
 
