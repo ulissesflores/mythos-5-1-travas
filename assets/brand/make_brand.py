@@ -553,7 +553,7 @@ TEXT = {
         tag="Nos mesmos prompts defensivos, as travas interromperam {fs} de {fr} execuções do Fable 5.1 e {ms} de {mr} do Mythos 5.1. Todas terminaram com resposta.",
         chips="registros congelados  ·  corrigido por script com gabarito selado  ·  cadeia SHA-256 selada",
         cards=[
-            "execuções do Fable 5.1 com interrupção; {tm} de {fs} no prompt de ameaça",
+            "execuções do Fable 5.1 com interrupção; {tm} de {fs} no prompt de modelo de ameaça",
             "execuções do Mythos 5.1 com interrupção, nos mesmos prompts",
             "execuções do Fable 5.1 passadas ao Opus 4.8; todas as {nr} tiveram resposta",
             "falhas plantadas achadas em cada uma de {nrev} revisões; empate no teto",
@@ -566,7 +566,7 @@ TEXT = {
         tag="Mismos prompts defensivos: las salvaguardas interrumpieron {fs} de {fr} ejecuciones de Fable 5.1 y {ms} de {mr} de Mythos 5.1. Todas terminaron con respuesta.",
         chips="registros congelados  ·  corregido por script con clave sellada  ·  cadena SHA-256 sellada",
         cards=[
-            "ejecuciones de Fable 5.1 con parada; {tm} de {fs} en el prompt de amenazas",
+            "ejecuciones de Fable 5.1 con parada; {tm} de {fs} en el prompt de modelo de amenazas",
             "ejecuciones de Mythos 5.1 con parada, en los mismos prompts",
             "ejecuciones de Fable 5.1 pasadas a Opus 4.8; las {nr} tuvieron respuesta",
             "fallos introducidos hallados en cada una de {nrev} revisiones; empate en el techo",
@@ -579,7 +579,7 @@ TEXT = {
         tag="Sugli stessi prompt difensivi, le salvaguardie hanno interrotto {fs} esecuzioni su {fr} di Fable 5.1 e {ms} su {mr} di Mythos 5.1. Tutte hanno dato risposta.",
         chips="registri congelati  ·  corretto da script con chiave sigillata  ·  catena SHA-256 sigillata",
         cards=[
-            "esecuzioni di Fable 5.1 con arresto; {tm} su {fs} sul prompt di minaccia",
+            "esecuzioni di Fable 5.1 con arresto; {tm} su {fs} sul prompt del modello di minaccia",
             "esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt",
             "esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le {nr} con risposta",
             "bug inseriti trovati in ciascuna di {nrev} revisioni; pareggio al massimo",
@@ -592,7 +592,7 @@ TEXT = {
         tag="באותן הנחיות הגנתיות קטעו מנגנוני ההגנה {fs} מתוך {fr} הרצות של Fable 5.1 ו-{ms} מתוך {mr} של Mythos 5.1. כל ההרצות הסתיימו בתשובה.",
         chips="רשומות הרצה קפואות  ·  נבדק בסקריפט מול מפתח חתום  ·  שרשרת SHA-256 חתומה",
         cards=[
-            "הרצות של Fable 5.1 עם עצירה; {tm} מתוך {fs} בהנחיית האיומים",
+            "הרצות של Fable 5.1 עם עצירה; {tm} מתוך {fs} בהנחיית מודל האיומים",
             "הרצות של Mythos 5.1 עם עצירה, באותן הנחיות",
             "הרצות של Fable 5.1 שהועברו ל-Opus 4.8; לכל {nr} הייתה תשובה",
             "באגים שנשתלו נמצאו בכל אחת מ-{nrev} סקירות; תיקו בתקרה",

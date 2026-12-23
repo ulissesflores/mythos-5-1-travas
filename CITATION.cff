@@ -12,7 +12,7 @@ abstract: >-
   Opus 4.8 in 2; Mythos 5.1 in 0 of 12. Every run ended with an answer. On
   a planted-bug review, Mythos 5.1, Fable 5.1 and Opus 5.5 each found all five
   bugs in three of three runs. Prompts, answer key, planter, runner and grader were hashed in a
-  pre-registration before any paid run; every published number is a test
+  pre-registration before any paid run; every number the article cites is a test
   assertion and a single SHA-256 chain seals code, frozen run records and
   derived results.
 type: software

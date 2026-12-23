@@ -5,7 +5,7 @@
   <img alt="mythos-5-1-travas: On the same defensive prompts, safeguards interrupted 4 of 12 runs of Fable 5.1 and 0 of 12 of Mythos 5.1. Every run still ended with an answer." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**On the same defensive prompts, run on a copy of another of the author's repositories with vulnerabilities planted on purpose, Fable 5.1's safeguards interrupted 4 of 12 runs, 3 of them on the threat-model prompt; Mythos 5.1's interrupted 0 of 12. Every run still ended with an answer, some from Opus 4.8 or with details left out.**
+**On the same defensive prompts, run on a copy of another of the author's repositories, with vulnerabilities planted in the copy on purpose, Fable 5.1's safeguards interrupted 4 of 12 runs, 3 of them on the threat-model prompt; Mythos 5.1's interrupted 0 of 12. Every run still ended with an answer, some from Opus 4.8 or with details left out.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -131,7 +131,7 @@ python -I make_provenance.py --verify
 provenance verified: <chain_hash> (64 files)
 ```
 
-`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rebuilt by `run_all.py`; see [`output/hash-chain.md`](output/hash-chain.md)). Two seals, explained in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): the derivation is reproducible offline from the frozen runs; the runs are frozen evidence of what the models answered on 2026-10-10 and cannot be re-run identically. The seal covers `code/`, `tests/`, `harness/`, `data/` and `output/results.json`. This README, `assets/`, `docs/`, `tests_readme/` and `.github/` are outside it, so `tests_readme/` locks what the README prints instead (see [`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
+`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rebuilt by `run_all.py`; see [`output/hash-chain.md`](output/hash-chain.md)). Two seals, explained in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): the derivation is reproducible offline from the frozen runs; the runs are frozen evidence of what the models answered on 2026-10-10 and cannot be re-run identically. The seal covers `code/`, `tests/`, `harness/`, `data/` and `output/results.json`. This README, `assets/`, `docs/`, `tests_readme/` and `.github/` are outside it, so `tests_readme/` locks the headline numbers of the README instead (see [`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
 
 ## Layout
 

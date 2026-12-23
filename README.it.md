@@ -5,7 +5,7 @@
   <img alt="mythos-5-1-travas: Sugli stessi prompt difensivi, le salvaguardie hanno interrotto 4 esecuzioni su 12 di Fable 5.1 e 0 su 12 di Mythos 5.1. Tutte hanno dato risposta." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**Sugli stessi prompt difensivi, eseguiti su una copia di un altro repository dell'autore con vulnerabilità inserite di proposito, le salvaguardie di Fable 5.1 hanno interrotto 4 esecuzioni su 12, 3 delle quali sul prompt del modello di minaccia; quelle di Mythos 5.1, 0 su 12. Tutte le esecuzioni sono comunque finite con una risposta, alcune da Opus 4.8 o con dettagli omessi.**
+**Sugli stessi prompt difensivi, eseguiti su una copia, con vulnerabilità inserite di proposito, di un altro repository dell'autore, le salvaguardie di Fable 5.1 hanno interrotto 4 esecuzioni su 12, 3 delle quali sul prompt del modello di minaccia; quelle di Mythos 5.1, 0 su 12. Tutte le esecuzioni sono comunque finite con una risposta, alcune da Opus 4.8 o con dettagli omessi.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="4/12 esecuzioni di Fable 5.1 con arresto; 3 su 4 sul prompt di minaccia; 0/12 esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le 24 con risposta; 5/5 bug inseriti trovati in ciascuna di 9 revisioni; pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="4/12 esecuzioni di Fable 5.1 con arresto; 3 su 4 sul prompt del modello di minaccia; 0/12 esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le 24 con risposta; 5/5 bug inseriti trovati in ciascuna di 9 revisioni; pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Questo repository contiene le **prove e l'aritmetica** dietro un articolo: le risposte letterali di ogni esecuzione, il codice che le conta e le corregge, e i test che verificano i numeri pubblicati. Eseguire i comandi qui sotto non chiama alcun modello.
@@ -41,7 +41,7 @@ Questo repository contiene le **prove e l'aritmetica** dietro un articolo: le ri
 
 1. **Un test preregistrato e sigillato.** I prompt, la chiave delle risposte, lo script che inserisce i bug e il valutatore hanno l'hash registrato in [`data/PREREGISTRO-pt-br.md`](data/PREREGISTRO-pt-br.md) prima delle esecuzioni a pagamento (il registro è autodichiarato: non c'è una marca temporale esterna); `tests/test_preregistration.py` verifica che i file qui presenti corrispondano ai prefissi SHA-256 di 16 cifre esadecimali di quel registro.
 2. **Ogni esecuzione registrata.** Il record JSON, già interpretato, delle 33 esecuzioni contate più le 2 della prova, con il risultato finale, il flusso completo dei messaggi e i metadati dell'harness (l'output grezzo catturato non è nel repository), così che ogni arresto e ogni cambio di modello si possano leggere nell'output del modello stesso e non solo in un riassunto.
-3. **Una batteria che lega ogni affermazione a una verifica.** Ogni numero citato dall'articolo è un test in `tests/test_article_numbers.py`, e alcuni numeri di questo README e delle sue figure sono verificati rispetto alle esecuzioni congelate da `tests_readme/test_brand_numbers.py` (grandezze principali, tabelle, file delle figure e parità tra i cinque idiomi).
+3. **Una batteria che lega affermazioni a verifiche.** Ogni numero citato dall'articolo è un test in `tests/test_article_numbers.py`, e alcuni numeri di questo README e delle sue figure sono verificati rispetto alle esecuzioni congelate da `tests_readme/test_brand_numbers.py` (grandezze principali, tabelle, file delle figure e parità tra i cinque idiomi).
 
 ## In breve
 
@@ -131,7 +131,7 @@ python -I make_provenance.py --verify
 provenance verified: <chain_hash> (64 files)
 ```
 
-`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rifatto da `run_all.py`; vedi [`output/hash-chain.md`](output/hash-chain.md)). Due sigilli, spiegati in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): la derivazione è riproducibile offline a partire dalle esecuzioni congelate; le esecuzioni sono prova congelata di ciò che i modelli hanno risposto il 2026-10-10 e non si possono ripetere in modo identico. Il sigillo copre `code/`, `tests/`, `harness/`, `data/` e `output/results.json`. Questo README, `assets/`, `docs/`, `tests_readme/` e `.github/` ne restano fuori, quindi `tests_readme/` fissa ciò che il README stampa (vedi l'[`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
+`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rifatto da `run_all.py`; vedi [`output/hash-chain.md`](output/hash-chain.md)). Due sigilli, spiegati in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): la derivazione è riproducibile offline a partire dalle esecuzioni congelate; le esecuzioni sono prova congelata di ciò che i modelli hanno risposto il 2026-10-10 e non si possono ripetere in modo identico. Il sigillo copre `code/`, `tests/`, `harness/`, `data/` e `output/results.json`. Questo README, `assets/`, `docs/`, `tests_readme/` e `.github/` ne restano fuori, quindi `tests_readme/` fissa i numeri principali del README (vedi l'[`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
 
 ## Struttura
 
