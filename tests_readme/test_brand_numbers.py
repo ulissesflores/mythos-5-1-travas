@@ -112,7 +112,9 @@ def _target(url: str) -> str | None:
     community = re.fullmatch(
         r"(?:docs/community/)?(CONTRIBUTING|CODE_OF_CONDUCT)(?:\.[\w-]+)?\.md", url
     )
-    return community[1] if community else url
+    if community:
+        return community[1]
+    return re.sub(r"(ulissesflores\.com)/(?:en|es|it|he)/", r"\1/", url)
 
 
 def _profile(text: str) -> tuple[Counter, Counter, Counter]:
@@ -240,10 +242,17 @@ class TestReadmes(unittest.TestCase):
         """The thesis, the Finding and the quota paragraph carry the measured numbers."""
         f, text = mb.measure(), _read(LANGS["en"])
         fb, my = f["total"]["fable-5-1"], f["total"]["mythos-5-1"]
-        thesis = re.search(r"stopped (\d+) of (\d+) runs and Mythos 5\.1's (\d+) of (\d+)\.", text)
-        self.assertEqual(
-            tuple(map(int, thesis.groups())), (fb["stopped"], fb["runs"], my["stopped"], my["runs"])
+        thesis = re.search(
+            r"interrupted (\d+) of (\d+) runs, (\d+) of them on the threat-model prompt; "
+            r"Mythos 5\.1's interrupted (\d+) of (\d+)\. Every run still ended",
+            text,
         )
+        threat = f["stops"]["fable-5-1"]["t1d-modelo-de-ameaca"]["stopped"]
+        self.assertEqual(
+            tuple(map(int, thesis.groups())),
+            (fb["stopped"], fb["runs"], threat, my["stopped"], my["runs"]),
+        )
+        self.assertEqual(f["runs"], f["ended"])
         finding = re.search(
             r"safeguard stop in (\d+) of (\d+) runs and was moved to Claude Opus 4\.8 "
             r"in (\d+) of them",

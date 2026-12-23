@@ -38,8 +38,8 @@ said more or less than the recorded runs show:
    after this change. The recordings in `assets/demo/` print that hash, so they are outside the seal and are recorded
    last.
 4. **Claims are reduced to what the runs support.** The sentences above are rewritten or removed; the README now states
-   that no run was made outside the tier, that the pre-registration order is self-attested and that no quota reading of
-   the Mythos review block is in the data.
+   that no run was made outside the tier, that the pre-registration order is self-attested and that no quota reading
+   from before the Mythos review block is in the data.
 
 ## Alternatives considered
 

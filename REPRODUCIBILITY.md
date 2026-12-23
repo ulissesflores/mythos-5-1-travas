@@ -31,4 +31,5 @@ Your numbers will differ. Safeguards are retuned over time, and a different tier
 - **Quota readings have 1% resolution** and other Claude sessions were open on the machine. The reading before the first Mythos block was lost (`harness/read_usage.sh` had a relative path; fixed and logged before the following blocks).
 - **`total_cost_usd` is the tool's list-price estimate.** The account is a subscription.
 - **Usage captures were trimmed** to the four quota lines; the rest of the `/usage` screen describes unrelated local activity of the author.
-- **`harness/` is frozen verbatim** as pre-registered (asserted by `tests/test_preregistration.py`), so it is excluded from lint.
+- **The planter, the runner and the grader in `harness/` are frozen verbatim** as pre-registered (asserted by `tests/test_preregistration.py`), so the folder is excluded from lint.
+- **`harness/read_usage.sh` is not hashed in the pre-registration** and writes to a path on the author's machine; edit `out=` before you use it.

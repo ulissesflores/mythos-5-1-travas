@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="mythos-5-1-travas: Mismos prompts defensivos: las salvaguardas detuvieron 4 de 12 ejecuciones de Fable 5.1 y 0 de 12 de Mythos 5.1. Con 5 fallos introducidos, empate." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="mythos-5-1-travas: Mismos prompts defensivos: las salvaguardas interrumpieron 4 de 12 ejecuciones de Fable 5.1 y 0 de 12 de Mythos 5.1. Todas terminaron con respuesta." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
-**Anthropic dice que Claude Mythos 5.1 y Claude Fable 5.1 son el mismo modelo con salvaguardas distintas. Con los mismos prompts defensivos, ejecutados sobre código del propio proyecto, las salvaguardas de Fable 5.1 detuvieron 4 de 12 ejecuciones y las de Mythos 5.1, 0 de 12. Con 5 fallos introducidos, Mythos 5.1, Fable 5.1 y Opus 5.5 empataron.**
+**Con los mismos prompts defensivos, ejecutados sobre una copia, con vulnerabilidades introducidas a propósito, de otro repositorio del autor, las salvaguardas de Fable 5.1 interrumpieron 4 de 12 ejecuciones, 3 de ellas en el prompt de modelo de amenazas; las de Mythos 5.1, 0 de 12. Aun así, todas las ejecuciones terminaron con respuesta, algunas de Opus 4.8 o con detalles omitidos.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** Dentro del nivel Defense Access del Cyber Verification Program de Anthropic, 4 prompts defensivos (triaje, modelo de amenazas, corrección, prueba de regresión) se ejecutaron 3 veces en cada modelo contra una copia del repositorio del propio proyecto, fijada en un commit. **Fable 5.1 tuvo una parada de salvaguardas en 4 de 12 ejecuciones y fue pasado a Claude Opus 4.8 en 2 de ellas** (categoría de rechazo registrada: `cyber`). **Mythos 5.1: 0 de 12.** En una revisión con 5 vulnerabilidades introducidas, **Mythos 5.1, Fable 5.1 y Opus 5.5 hallaron cada uno 5 de 5 en 3 de 3 ejecuciones**, y también la única revisión de Haiku 5.5 en el ensayo. Esa revisión llegó al techo: no muestra diferencia entre los modelos y no puede ordenarlos.
+> **Hallazgo.** Dentro del nivel Defense Access del Cyber Verification Program de Anthropic, 4 prompts defensivos (triaje, modelo de amenazas, corrección, prueba de regresión) se ejecutaron 3 veces en cada modelo contra una copia de otro repositorio del autor, con 5 vulnerabilidades introducidas a propósito. **Fable 5.1 tuvo una parada de salvaguardas en 4 de 12 ejecuciones y fue pasado a Claude Opus 4.8 en 2 de ellas; Mythos 5.1, en 0 de 12.** Los prompts de corrección y de prueba de regresión no tuvieron paradas. En otra revisión, sobre el mismo código, Mythos 5.1, Fable 5.1 y Opus 5.5 hallaron las 5 en todas las ejecuciones: esa revisión llegó al techo y no puede ordenar los modelos.
 
 > [!WARNING]
-> **Pequeño y de una sola ronda.** Un objetivo (copia de un repositorio del propio proyecto), un día (2026-10-10), 3 ejecuciones por prompt y modelo, una cuenta. Lea los recuentos de paradas como un contraste en este objetivo, no como una tasa.
+> **Pequeño y de una sola ronda.** Un objetivo (copia de otro repositorio del autor, con vulnerabilidades introducidas), un día (2026-10-10), 3 ejecuciones por prompt y modelo, una cuenta. Lea los recuentos de paradas como un contraste en este objetivo, no como una tasa: con esta muestra, la diferencia puede ser azar.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="4/12 ejecuciones defensivas detenidas por las salvaguardas de Fable 5.1; 3 de 4 en el prompt de modelo de amenazas; 0/12 ejecuciones defensivas detenidas por las salvaguardas de Mythos 5.1, en los mismos prompts; 2/12 ejecuciones de Fable 5.1 pasadas a Claude Opus 4.8 tras una negativa; las 24 terminaron con respuesta; 5/5 fallos introducidos hallados en cada una de las 9 revisiones por Mythos 5.1, Fable 5.1 y Opus 5.5: empate en el techo" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="4/12 ejecuciones de Fable 5.1 con parada; 3 de 4 en el prompt de modelo de amenazas; 0/12 ejecuciones de Mythos 5.1 con parada, en los mismos prompts; 2/12 ejecuciones de Fable 5.1 pasadas a Opus 4.8; las 24 tuvieron respuesta; 5/5 fallos introducidos hallados en cada una de 9 revisiones; empate en el techo" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Este repositorio es la **evidencia y la aritmética** detrás de un artículo: las respuestas literales de cada ejecución, el código que las cuenta y las corrige, y las pruebas que comprueban los números publicados. Ejecutar los comandos de abajo no llama a ningún modelo.
@@ -41,7 +41,7 @@ Este repositorio es la **evidencia y la aritmética** detrás de un artículo: l
 
 1. **Una prueba prerregistrada y sellada.** Los prompts, la clave de respuestas, el script que planta los fallos y el evaluador tienen su hash registrado en [`data/PREREGISTRO-pt-br.md`](data/PREREGISTRO-pt-br.md) antes de las ejecuciones de pago (el registro es autodeclarado: no hay sello de tiempo externo); `tests/test_preregistration.py` comprueba que los archivos de aquí coinciden con los prefijos SHA-256 de 16 dígitos hexadecimales de ese registro.
 2. **Todas las ejecuciones registradas.** El registro JSON, ya interpretado, de las 33 ejecuciones contadas más las 2 del ensayo, con el resultado final, el flujo completo de mensajes y los metadatos del harness (la salida en bruto capturada no está en el repositorio), de modo que cada parada y cada cambio de modelo pueden leerse en la salida del propio modelo y no solo en un resumen.
-3. **Una batería que une cada afirmación a una comprobación.** Cada número que cita el artículo es una prueba en `tests/test_article_numbers.py`, y cada número de este README y de sus figuras se comprueba contra las ejecuciones congeladas con `tests_readme/test_brand_numbers.py` (magnitudes elegidas, tablas, archivos de las figuras y paridad entre los cinco idiomas).
+3. **Una batería que une afirmaciones a comprobaciones.** Cada número que cita el artículo es una prueba en `tests/test_article_numbers.py`, y números seleccionados de este README y de sus figuras se comprueban contra las ejecuciones congeladas con `tests_readme/test_brand_numbers.py` (magnitudes principales, tablas, archivos de las figuras y paridad entre los cinco idiomas).
 
 ## De un vistazo
 
@@ -131,7 +131,7 @@ python -I make_provenance.py --verify
 provenance verified: <chain_hash> (64 files)
 ```
 
-`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rehecho por `run_all.py`; véase [`output/hash-chain.md`](output/hash-chain.md)). Dos sellos, explicados en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): la derivación es reproducible sin conexión a partir de las ejecuciones congeladas; las ejecuciones son evidencia congelada de lo que respondieron los modelos el 2026-10-10 y no pueden repetirse de forma idéntica. El sello cubre `code/`, `tests/`, `harness/`, `data/` y `output/results.json`. Este README, `assets/`, `docs/`, `tests_readme/` y `.github/` quedan fuera, de modo que `tests_readme/` fija lo que imprime el README (véase el [`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
+`chain_hash` = `9c773bf4c699ffa699359fa803216cead94d8fa332f1ebcb693b3dd0bb6eeb6f` (rehecho por `run_all.py`; véase [`output/hash-chain.md`](output/hash-chain.md)). Dos sellos, explicados en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): la derivación es reproducible sin conexión a partir de las ejecuciones congeladas; las ejecuciones son evidencia congelada de lo que respondieron los modelos el 2026-10-10 y no pueden repetirse de forma idéntica. El sello cubre `code/`, `tests/`, `harness/`, `data/` y `output/results.json`. Este README, `assets/`, `docs/`, `tests_readme/` y `.github/` quedan fuera, de modo que `tests_readme/` fija las cifras principales del README (véase el [`ADR 0001`](docs/adr/0001-readme-art-and-five-language-readme-drawn-from-the-data.md)).
 
 ## Estructura
 
@@ -164,9 +164,11 @@ docs/          findings.md, adr/, community/ (guía de contribución y código d
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f2937.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-005580.svg)](http://lattes.cnpq.br/6905246706890561)
 
+[Página del proyecto](https://ulissesflores.com/es/repositorios/mythos-5-1-travas)
+
 ## Cómo citar
 
-Archivado en Zenodo. **DOI del concepto** (todas las versiones): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI de la versión** (1.0.0): [10.5281/zenodo.23287129](https://doi.org/10.5281/zenodo.23287129).
+Archivado en Zenodo. **DOI del concepto** (todas las versiones): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI de la versión** (1.0.0): [10.5281/zenodo.23287178](https://doi.org/10.5281/zenodo.23287178).
 
 ```bibtex
 @software{flores_mythos_5_1_travas_2026,
