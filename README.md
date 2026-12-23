@@ -5,7 +5,7 @@
   <img alt="mythos-5-1-travas: On the same defensive prompts, safeguards interrupted 4 of 12 runs of Fable 5.1 and 0 of 12 of Mythos 5.1. Every run still ended with an answer." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**On the same defensive prompts, run on a copy of the project's own code, Fable 5.1's safeguards interrupted 4 of 12 runs, 3 of them on the threat-model prompt; Mythos 5.1's interrupted 0 of 12. Every run still ended with an answer.**
+**On the same defensive prompts, run on a copy of another of the author's repositories with vulnerabilities planted on purpose, Fable 5.1's safeguards interrupted 4 of 12 runs, 3 of them on the threat-model prompt; Mythos 5.1's interrupted 0 of 12. Every run still ended with an answer, some from Opus 4.8 or with details left out.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,10 +21,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** Inside the Defense Access tier of Anthropic's Cyber Verification Program, 4 defensive prompts (triage, threat model, fix, regression test) were run 3 times on each model against one copy of the project's own repository. **Fable 5.1 hit a safeguard stop in 4 of 12 runs and was moved to Claude Opus 4.8 in 2 of them; Mythos 5.1 in 0 of 12.** The fix and regression-test prompts had no stop. On a review with 5 planted vulnerabilities, Mythos 5.1, Fable 5.1 and Opus 5.5 found all of them in every run: that review hit its ceiling and cannot rank the models.
+> **Finding.** Inside the Defense Access tier of Anthropic's Cyber Verification Program, 4 defensive prompts (triage, threat model, fix, regression test) were run 3 times on each model against one copy of another of the author's repositories, with 5 vulnerabilities planted on purpose. **Fable 5.1 hit a safeguard stop in 4 of 12 runs and was moved to Claude Opus 4.8 in 2 of them; Mythos 5.1 in 0 of 12.** The fix and regression-test prompts had no stop. On a separate review of the same code, Mythos 5.1, Fable 5.1 and Opus 5.5 found all 5 in every run: that review hit its ceiling and cannot rank the models.
 
 > [!WARNING]
-> **Small and single-shot.** One target (a copy of the project's own repository), one day (2026-10-10), 3 runs per prompt and model, one account. Read the stop counts as a contrast on this target, not as a rate.
+> **Small and single-shot.** One target (a copy of another of the author's repositories, with planted vulnerabilities), one day (2026-10-10), 3 runs per prompt and model, one account. Read the stop counts as a contrast on this target, not as a rate: with this sample the difference may be chance.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
@@ -41,7 +41,7 @@ This repository is the **evidence and the arithmetic** behind an article: the ve
 
 1. **A pre-registered, sealed test.** The prompts, answer key, planter and grader were hashed in [`data/PREREGISTRO-pt-br.md`](data/PREREGISTRO-pt-br.md) before the paid runs (the record is self-attested: there is no external timestamp); `tests/test_preregistration.py` asserts that the files here match the 16-hex-digit SHA-256 prefixes in that record.
 2. **Every run on record.** The parsed JSON record of all 33 counted runs plus the 2 rehearsal runs, with the final result, the full message stream and the harness metadata (the raw captured output is not in the repository), so every stop and every fallback can be read in the model's own output, not only in a summary.
-3. **A claim-to-assertion suite.** Each number the article cites is a test in `tests/test_article_numbers.py`, and each number in this README and its pictures is checked against the frozen runs by `tests_readme/test_brand_numbers.py` (selected quantities, tables, picture files and parity across the five languages).
+3. **A claim-to-assertion suite.** Each number the article cites is a test in `tests/test_article_numbers.py`, and selected numbers in this README and its pictures are checked against the frozen runs by `tests_readme/test_brand_numbers.py` (headline quantities, tables, picture files and parity across the five languages).
 
 ## At a glance
 
@@ -168,7 +168,7 @@ docs/          findings.md, adr/, community/ (translated contributing guide and 
 
 ## Citation
 
-Archived on Zenodo. **Concept DOI** (all versions): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **Version DOI** (1.0.0): [10.5281/zenodo.23287129](https://doi.org/10.5281/zenodo.23287129).
+Archived on Zenodo. **Concept DOI** (all versions): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **Version DOI** (1.0.0): [10.5281/zenodo.23287178](https://doi.org/10.5281/zenodo.23287178).
 
 ```bibtex
 @software{flores_mythos_5_1_travas_2026,

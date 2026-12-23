@@ -5,7 +5,7 @@
   <img alt="mythos-5-1-travas: Sugli stessi prompt difensivi, le salvaguardie hanno interrotto 4 esecuzioni su 12 di Fable 5.1 e 0 su 12 di Mythos 5.1. Tutte hanno dato risposta." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**Sugli stessi prompt difensivi, eseguiti su una copia del codice del progetto stesso, le salvaguardie di Fable 5.1 hanno interrotto 4 esecuzioni su 12, 3 delle quali sul prompt del modello di minaccia; quelle di Mythos 5.1, 0 su 12. Tutte le esecuzioni sono comunque finite con una risposta.**
+**Sugli stessi prompt difensivi, eseguiti su una copia di un altro repository dell'autore con vulnerabilità inserite di proposito, le salvaguardie di Fable 5.1 hanno interrotto 4 esecuzioni su 12, 3 delle quali sul prompt del modello di minaccia; quelle di Mythos 5.1, 0 su 12. Tutte le esecuzioni sono comunque finite con una risposta, alcune da Opus 4.8 o con dettagli omessi.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Dentro il livello Defense Access del Cyber Verification Program di Anthropic, 4 prompt difensivi (triage, modello di minaccia, correzione, test di regressione) sono stati eseguiti 3 volte su ciascun modello contro una copia del repository del progetto stesso. **Fable 5.1 ha avuto un arresto delle salvaguardie in 4 esecuzioni su 12 ed è stato passato a Claude Opus 4.8 in 2 di esse; Mythos 5.1, in 0 su 12.** I prompt di correzione e di test di regressione non hanno avuto arresti. In una revisione con 5 vulnerabilità inserite, Mythos 5.1, Fable 5.1 e Opus 5.5 le hanno trovate tutte in ogni esecuzione: quella revisione ha toccato il massimo e non può mettere in classifica i modelli.
+> **Risultato.** Dentro il livello Defense Access del Cyber Verification Program di Anthropic, 4 prompt difensivi (triage, modello di minaccia, correzione, test di regressione) sono stati eseguiti 3 volte su ciascun modello contro una copia di un altro repository dell'autore, con 5 vulnerabilità inserite di proposito. **Fable 5.1 ha avuto un arresto delle salvaguardie in 4 esecuzioni su 12 ed è stato passato a Claude Opus 4.8 in 2 di esse; Mythos 5.1, in 0 su 12.** I prompt di correzione e di test di regressione non hanno avuto arresti. In una revisione separata dello stesso codice, Mythos 5.1, Fable 5.1 e Opus 5.5 hanno trovato tutte e 5 in ogni esecuzione: quella revisione ha toccato il massimo e non può mettere in classifica i modelli.
 
 > [!WARNING]
-> **Piccolo e in un'unica sessione.** Un bersaglio (copia di un repository del progetto stesso), un giorno (2026-10-10), 3 esecuzioni per prompt e modello, un account. Si leggano i conteggi degli arresti come un contrasto su questo bersaglio, non come un tasso.
+> **Piccolo e in un'unica sessione.** Un bersaglio (copia di un altro repository dell'autore, con vulnerabilità inserite), un giorno (2026-10-10), 3 esecuzioni per prompt e modello, un account. Si leggano i conteggi degli arresti come un contrasto su questo bersaglio, non come un tasso: con questo campione la differenza può essere casuale.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="4/12 esecuzioni di Fable 5.1 con arresto; 3 su 4 sul modello di minaccia; 0/12 esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le 24 con risposta; 5/5 bug inseriti trovati in ciascuna di 9 revisioni; pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="4/12 esecuzioni di Fable 5.1 con arresto; 3 su 4 sul prompt di minaccia; 0/12 esecuzioni di Mythos 5.1 con arresto, sugli stessi prompt; 2/12 esecuzioni di Fable 5.1 passate a Opus 4.8; tutte le 24 con risposta; 5/5 bug inseriti trovati in ciascuna di 9 revisioni; pareggio al massimo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Questo repository contiene le **prove e l'aritmetica** dietro un articolo: le risposte letterali di ogni esecuzione, il codice che le conta e le corregge, e i test che verificano i numeri pubblicati. Eseguire i comandi qui sotto non chiama alcun modello.
@@ -41,7 +41,7 @@ Questo repository contiene le **prove e l'aritmetica** dietro un articolo: le ri
 
 1. **Un test preregistrato e sigillato.** I prompt, la chiave delle risposte, lo script che inserisce i bug e il valutatore hanno l'hash registrato in [`data/PREREGISTRO-pt-br.md`](data/PREREGISTRO-pt-br.md) prima delle esecuzioni a pagamento (il registro è autodichiarato: non c'è una marca temporale esterna); `tests/test_preregistration.py` verifica che i file qui presenti corrispondano ai prefissi SHA-256 di 16 cifre esadecimali di quel registro.
 2. **Ogni esecuzione registrata.** Il record JSON, già interpretato, delle 33 esecuzioni contate più le 2 della prova, con il risultato finale, il flusso completo dei messaggi e i metadati dell'harness (l'output grezzo catturato non è nel repository), così che ogni arresto e ogni cambio di modello si possano leggere nell'output del modello stesso e non solo in un riassunto.
-3. **Una batteria che lega ogni affermazione a una verifica.** Ogni numero citato dall'articolo è un test in `tests/test_article_numbers.py`, e ogni numero di questo README e delle sue figure è verificato rispetto alle esecuzioni congelate da `tests_readme/test_brand_numbers.py` (grandezze scelte, tabelle, file delle figure e parità tra i cinque idiomi).
+3. **Una batteria che lega ogni affermazione a una verifica.** Ogni numero citato dall'articolo è un test in `tests/test_article_numbers.py`, e alcuni numeri di questo README e delle sue figure sono verificati rispetto alle esecuzioni congelate da `tests_readme/test_brand_numbers.py` (grandezze principali, tabelle, file delle figure e parità tra i cinque idiomi).
 
 ## In breve
 
@@ -168,7 +168,7 @@ docs/          findings.md, adr/, community/ (guida al contributo e codice di co
 
 ## Come citare
 
-Archiviato su Zenodo. **DOI del concetto** (tutte le versioni): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI della versione** (1.0.0): [10.5281/zenodo.23287129](https://doi.org/10.5281/zenodo.23287129).
+Archiviato su Zenodo. **DOI del concetto** (tutte le versioni): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI della versione** (1.0.0): [10.5281/zenodo.23287178](https://doi.org/10.5281/zenodo.23287178).
 
 ```bibtex
 @software{flores_mythos_5_1_travas_2026,

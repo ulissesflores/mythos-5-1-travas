@@ -11,7 +11,7 @@ abstract: >-
   4 of 12 runs, 3 of them on the threat-model prompt, and fell back to Claude
   Opus 4.8 in 2; Mythos 5.1 in 0 of 12. Every run ended with an answer. On
   a planted-bug review, Mythos 5.1, Fable 5.1 and Opus 5.5 each found all five
-  bugs in three of three runs. Prompts, answer key and harness were hashed in a
+  bugs in three of three runs. Prompts, answer key, planter, runner and grader were hashed in a
   pre-registration before any paid run; every published number is a test
   assertion and a single SHA-256 chain seals code, frozen run records and
   derived results.
@@ -23,7 +23,7 @@ identifiers:
     value: "10.5281/zenodo.23287128"
     description: "Concept DOI (all versions)"
   - type: doi
-    value: "10.5281/zenodo.23287129"
+    value: "10.5281/zenodo.23287178"
     description: "Version DOI (1.0.0)"
 date-released: "2026-10-10"
 license: Apache-2.0

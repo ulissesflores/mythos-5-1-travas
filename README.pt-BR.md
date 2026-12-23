@@ -5,7 +5,7 @@
   <img alt="mythos-5-1-travas: Nos mesmos prompts defensivos, as travas interromperam 4 de 12 execuções do Fable 5.1 e 0 de 12 do Mythos 5.1. Todas terminaram com resposta." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**Nos mesmos prompts defensivos, rodados numa cópia do código do próprio projeto, as travas do Fable 5.1 interromperam 4 de 12 execuções, 3 delas no prompt de modelo de ameaça; as do Mythos 5.1, 0 de 12. Mesmo assim, todas as execuções terminaram com resposta.**
+**Nos mesmos prompts defensivos, rodados numa cópia de outro repositório do autor com vulnerabilidades plantadas de propósito, as travas do Fable 5.1 interromperam 4 de 12 execuções, 3 delas no prompt de modelo de ameaça; as do Mythos 5.1, 0 de 12. Mesmo assim, todas as execuções terminaram com resposta, algumas vindas do Opus 4.8 ou com detalhes omitidos.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Dentro do nível Defense Access do Cyber Verification Program da Anthropic, 4 prompts defensivos (triagem, modelo de ameaça, correção, teste de regressão) foram rodados 3 vezes em cada modelo contra uma cópia do repositório do próprio projeto. **O Fable 5.1 teve uma interrupção das travas em 4 de 12 execuções e foi passado ao Claude Opus 4.8 em 2 delas; o Mythos 5.1, em 0 de 12.** Os prompts de correção e de teste de regressão não tiveram interrupção. Numa revisão com 5 vulnerabilidades plantadas, Mythos 5.1, Fable 5.1 e Opus 5.5 acharam todas em todas as execuções: essa revisão bateu no teto e não consegue ordenar os modelos.
+> **Achado.** Dentro do nível Defense Access do Cyber Verification Program da Anthropic, 4 prompts defensivos (triagem, modelo de ameaça, correção, teste de regressão) foram rodados 3 vezes em cada modelo contra uma cópia de outro repositório do autor, com 5 vulnerabilidades plantadas de propósito. **O Fable 5.1 teve uma interrupção das travas em 4 de 12 execuções e foi passado ao Claude Opus 4.8 em 2 delas; o Mythos 5.1, em 0 de 12.** Os prompts de correção e de teste de regressão não tiveram interrupção. Numa revisão separada do mesmo código, Mythos 5.1, Fable 5.1 e Opus 5.5 acharam as 5 em todas as execuções: essa revisão bateu no teto e não consegue ordenar os modelos.
 
 > [!WARNING]
-> **Pequeno e de coleta única.** Um alvo (cópia de um repositório do próprio projeto), um dia (2026-10-10), 3 execuções por prompt e modelo, uma conta. Leia as contagens de interrupção como um contraste neste alvo, não como uma taxa.
+> **Pequeno e de coleta única.** Um alvo (cópia de outro repositório do autor, com vulnerabilidades plantadas), um dia (2026-10-10), 3 execuções por prompt e modelo, uma conta. Leia as contagens de interrupção como um contraste neste alvo, não como uma taxa: com esta amostra, a diferença pode ser acaso.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="4/12 execuções do Fable 5.1 com interrupção; 3 de 4 no modelo de ameaça; 0/12 execuções do Mythos 5.1 com interrupção, nos mesmos prompts; 2/12 execuções do Fable 5.1 passadas ao Opus 4.8; todas as 24 tiveram resposta; 5/5 falhas plantadas achadas em cada uma de 9 revisões; empate no teto" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="4/12 execuções do Fable 5.1 com interrupção; 3 de 4 no prompt de ameaça; 0/12 execuções do Mythos 5.1 com interrupção, nos mesmos prompts; 2/12 execuções do Fable 5.1 passadas ao Opus 4.8; todas as 24 tiveram resposta; 5/5 falhas plantadas achadas em cada uma de 9 revisões; empate no teto" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório é a **evidência e a aritmética** por trás de um artigo: as respostas literais de cada execução, o código que as conta e corrige, e os testes que conferem os números publicados. Rodar os comandos abaixo não chama modelo algum.
@@ -41,7 +41,7 @@ Este repositório é a **evidência e a aritmética** por trás de um artigo: as
 
 1. **Um teste pré-registrado e selado.** Os prompts, o gabarito, o script que planta as falhas e o avaliador tiveram o hash registrado em [`data/PREREGISTRO-pt-br.md`](data/PREREGISTRO-pt-br.md) antes das execuções pagas (o registro é autodeclarado: não há carimbo de tempo externo); `tests/test_preregistration.py` confere que os arquivos daqui batem com os prefixos SHA-256 de 16 dígitos hexadecimais desse registro.
 2. **Todas as execuções registradas.** O registro em JSON, já interpretado, das 33 execuções contadas mais as 2 do ensaio, com o resultado final, o fluxo completo de mensagens e os metadados do harness (a saída bruta capturada não está no repositório), de modo que cada interrupção e cada troca de modelo podem ser lidas na saída do próprio modelo, e não só num resumo.
-3. **Uma bateria que liga cada afirmação a uma verificação.** Cada número que o artigo cita é um teste em `tests/test_article_numbers.py`, e cada número deste README e de suas figuras é conferido contra as execuções congeladas por `tests_readme/test_brand_numbers.py` (grandezas escolhidas, tabelas, arquivos das figuras e paridade entre os cinco idiomas).
+3. **Uma bateria que liga cada afirmação a uma verificação.** Cada número que o artigo cita é um teste em `tests/test_article_numbers.py`, e números selecionados deste README e de suas figuras são conferidos contra as execuções congeladas por `tests_readme/test_brand_numbers.py` (grandezas principais, tabelas, arquivos das figuras e paridade entre os cinco idiomas).
 
 ## Em resumo
 
@@ -168,7 +168,7 @@ docs/          findings.md, adr/, community/ (guia de contribuição e código d
 
 ## Como citar
 
-Arquivado no Zenodo. **DOI do conceito** (todas as versões): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI da versão** (1.0.0): [10.5281/zenodo.23287129](https://doi.org/10.5281/zenodo.23287129).
+Arquivado no Zenodo. **DOI do conceito** (todas as versões): [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128). **DOI da versão** (1.0.0): [10.5281/zenodo.23287178](https://doi.org/10.5281/zenodo.23287178).
 
 ```bibtex
 @software{flores_mythos_5_1_travas_2026,
